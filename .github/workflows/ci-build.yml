@@ -6,6 +6,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   ci-build-job:
+    permissions:
+      contents: read
     uses: looker-open-source/reusable-actions/.github/workflows/marketplace-viz-ci-build.yml@main
+    with:
+      node-version: "22"
+      run-tests: true
